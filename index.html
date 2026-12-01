@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heisenbug</title>
+<meta name="description" content="Heisenbug is building a model-agnostic harness for physical AI. Robotic general intelligence is the way.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heisenbug">
+<meta property="og:title" content="Heisenbug">
+<meta property="og:description" content="Robotic general intelligence is the way.">
+<meta property="og:url" content="https://www.heisenbug.ai/">
+<meta property="og:image" content="https://www.heisenbug.ai/og.jpg">
+<meta property="og:image:secure_url" content="https://www.heisenbug.ai/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper robot arm hands a red paper ladybird to HB-02, a black paper humanoid, beside the headline: Robotic general intelligence is the way.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Heisenbug">
+<meta name="twitter:description" content="Robotic general intelligence is the way.">
+<meta name="twitter:image" content="https://www.heisenbug.ai/og.jpg">
+<meta name="theme-color" content="#eeebe4">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/heisenbug-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Geist+Mono:wght@400;500&family=DM+Sans:wght@700&family=Inter:ital,wght@1,600&display=swap" rel="stylesheet">
+<noscript><style>#stage { background: #eeebe4 url(/still.jpg) 72% 50% / cover no-repeat; } .ctl { display: none; }</style></noscript>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+
+<div class="meta tl">Mumbai, India</div>
+<div class="meta tr">19.13° N, 72.91° E<time id="clock">&nbsp;</time></div>
+<div class="meta br">
+  <button class="ctl" id="sound" type="button" aria-pressed="false">Sound off</button>
+  <button class="ctl" id="pause" type="button" aria-pressed="false">Pause</button>
+  <a class="mail" href="mailto:saurabh@heisenbug.ai">saurabh@heisenbug.ai</a>
+</div>
+
+<main>
+  <svg class="lockup" viewBox="0 0 510 122" role="img" aria-label="Heisenbug: the bug that catches every bug" translate="no">
+    <image href="/assets/heisenbug-mark.png" x="0" y="0" width="85.41" height="85.41"/>
+    <text class="word" x="82.64" y="79" font-size="70.61">HEISENBUG</text>
+    <text class="tag" x="21.98" y="113.3" font-size="18.52" letter-spacing="5.83">The bug that catches every bug</text>
+  </svg>
+  <h1>
+    <span class="line"><span>Robotic general</span></span>
+    <span class="line"><span>intelligence</span></span>
+    <span class="line"><span>is the way.</span></span>
+  </h1>
+</main>
+
+<script type="module">
+  import { boot } from '/src/main.js';
+  boot({ look: 'paper' });
+</script>
+</body>
+</html>

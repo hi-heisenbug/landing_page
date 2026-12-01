@@ -1,0 +1,90 @@
+/* Shared page chrome: logo lockup, headline, corner labels. 8px grid, one display face (Geist) + its mono. */
+:root {
+  --paper: #eeebe4;
+  --ink: #14110d;
+  --muted: #645d53;     /* labels: AA on the paper */
+  --grey: #8f887d;      /* third headline line: large text only */
+  --gut: 32px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+@media (max-width: 700px) { :root { --gut: 16px; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow: hidden;
+}
+
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity .9s var(--ease-out); }
+#stage.on canvas { opacity: 1; }
+
+.meta {
+  position: fixed; z-index: 2;
+  font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; line-height: 20px;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+  opacity: 0; animation: fade .6s var(--ease-out) 1.1s forwards;
+}
+.tl { top: max(var(--gut), env(safe-area-inset-top)); left: max(var(--gut), env(safe-area-inset-left)); }
+.tr { top: max(var(--gut), env(safe-area-inset-top)); right: max(var(--gut), env(safe-area-inset-right)); text-align: right; }
+.br { bottom: calc(max(var(--gut), env(safe-area-inset-bottom)) - 8px); right: calc(max(var(--gut), env(safe-area-inset-right)) - 8px); display: flex; gap: 4px; align-items: center; }
+.meta time { display: block; }
+
+.mail, .ctl {
+  display: inline-block; padding: 8px; color: inherit; text-decoration: none; border-radius: 2px;
+  font: inherit; background: none; border: 0; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: color .15s var(--ease-out);
+}
+.mail:focus-visible, .ctl:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .mail:hover, .ctl:hover { color: var(--ink); } }
+.ctl:active, .mail:active { transform: scale(.97); }
+.ctl[aria-pressed="true"] { color: var(--ink); }
+.ctl + .mail { margin-left: 12px; }
+
+
+/* no WebGL, a failed start, or no script: the composed still */
+.still #stage, .noscript #stage { background: var(--paper) url(/still.jpg) 72% 50% / cover no-repeat; }
+.still .ctl, .calm .ctl { display: none; }
+@media (max-width: 700px) { .still #stage { background-position: 50% 30%; } }
+
+main { position: fixed; z-index: 2; left: max(var(--gut), env(safe-area-inset-left)); bottom: max(var(--gut), env(safe-area-inset-bottom)); pointer-events: none; }
+
+/* the original lockup (Logo.pptx, slide 1), coordinates in slide points */
+.lockup { display: block; width: clamp(216px, 21vw, 312px); height: auto; overflow: visible; opacity: 0; animation: rise .6s var(--ease-out) .1s forwards; }
+.word { font-family: "DM Sans", sans-serif; font-weight: 700; fill: #030303; }
+.tag { font-family: "Inter", sans-serif; font-style: italic; font-weight: 600; fill: #464646; }
+
+h1 { margin-top: 40px; font-weight: 500; font-size: clamp(40px, 6vw, 96px); line-height: .96; letter-spacing: -0.045em; }
+h1 .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+h1 .line > span { display: block; transform: translateY(105%); animation: lift .7s var(--ease-out) forwards; }
+h1 .line:nth-child(1) > span { animation-delay: .25s; }
+h1 .line:nth-child(2) > span { animation-delay: .33s; }
+h1 .line:nth-child(3) > span { animation-delay: .39s; color: var(--grey); }
+
+@keyframes lift { to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .tr { display: none; }
+  main { bottom: calc(max(var(--gut), env(safe-area-inset-bottom)) + 40px); }
+  .br { left: calc(max(var(--gut), env(safe-area-inset-left)) - 8px); right: auto; }
+  h1 { margin-top: 24px; font-size: calc((100vw - 40px) / 6.9); }
+  h1 .line { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meta, .lockup { animation: fade .4s linear forwards; }
+  h1 .line > span { transform: none; animation: none; }
+  #stage canvas { transition: none; }
+}
+
+/* ?og: the share card (1200x630). The scene closes in on the handoff; the type sits left; the address bottom right. */
+.og .tl, .og .tr, .og .ctl, .og .mail { display: none; }
+.og .br::before { content: "heisenbug.ai"; padding: 8px; color: var(--ink); }
+.og main { left: 56px; bottom: 56px; }
+.og .lockup { width: 236px; }
+.og h1 { margin-top: 32px; font-size: 68px; }
+.og .br { right: 48px; bottom: 48px; font-size: 15px; }
