@@ -10,10 +10,17 @@ import { makeHumanoid } from './humanoid.js';
 const C = { mat: '#eeebe4', card: '#f6f3ec', cardB: '#e8e3d8', ink: '#2a221b', inkSoft: '#8c8172', red: '#d2412f', black: '#1c1712' };
 
 export function mountWorkcell(stage, { reduce = false, look = 'paper', sound = null, og = false } = {}) {
-  const mobile = () => innerWidth < 700;
+  // "tall" is any portrait screen narrower than a tablet: real phones, and phones in "Request desktop site" mode,
+  // which report a ~980px-wide, ~2000px-tall page. Those get the phone framing, not the wide desktop one.
+  const mobile = () => innerWidth < 700 || innerWidth / innerHeight < 0.75;
+  // Pixel budget: the post chain (AO, depth of field) costs per pixel, so cap the drawing buffer, not just the ratio.
+  // Touch devices get a smaller budget; quality drops one more step if frames still run slow (see the loop).
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  let budget = (coarse ? 1.6 : 6.5) * 1e6;
+  const pixelRatio = (w, h) => Math.max(0.5, Math.min(devicePixelRatio || 1, mobile() ? 1.5 : 1.75, Math.sqrt(budget / (w * h))));
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile() ? 1.5 : 1.75));
+  renderer.setPixelRatio(pixelRatio(innerWidth, innerHeight));
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
@@ -170,7 +177,7 @@ export function mountWorkcell(stage, { reduce = false, look = 'paper', sound = n
     if (og) { pitch = 0.42; dist = 15.8; tgt = at(-4.55, -0.9, 1.3); }   // the share card: closer on the handoff
     camera.position.set(tgt.x + Math.sin(YAW_C) * Math.cos(pitch) * dist, tgt.y + Math.sin(pitch) * dist, tgt.z + Math.cos(YAW_C) * Math.cos(pitch) * dist);
     camera.lookAt(tgt);
-    renderer.setSize(w, h); post.setSize(w, h);
+    renderer.setPixelRatio(pixelRatio(w, h)); renderer.setSize(w, h); post.setSize(w, h);
   }
   frame(); addEventListener('resize', frame);
 
@@ -306,10 +313,12 @@ export function mountWorkcell(stage, { reduce = false, look = 'paper', sound = n
     addEventListener('resize', () => render(0));
   } else {
     pose(clock, 1);
-    let last = performance.now();
+    let last = performance.now(), slow = 0, frames = 0;
     renderer.setAnimationLoop((now) => {
-      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+      const raw = now - last, dt = Math.min(0.05, Math.max(0, raw / 1000)); last = now;
       if (document.hidden || paused) return;
+      // a weak GPU: if most of 40 frames take over 40 ms, halve the pixel budget (down to a floor)
+      if (frames++ > 10 && raw < 500) { if (raw > 40) slow++; if (frames % 40 === 0) { if (slow > 24 && budget > 0.5e6) { budget /= 2; frame(); } slow = 0; } }
       step(dt); render(now / 1000);
     });
   }

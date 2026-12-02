@@ -75,6 +75,21 @@ h1 .line:nth-child(3) > span { animation-delay: .39s; color: var(--grey); }
   h1 { margin-top: 24px; font-size: calc((100vw - 40px) / 6.9); }
   h1 .line { white-space: nowrap; }
 }
+/* A phone in "Request desktop site" mode: the page is ~980px wide and very tall, then shrunk to fit the glass.
+   Same layout as the phone, but sized in vw so it lands at the same physical size (1u = 1px on a 412px-wide phone). */
+@media (min-width: 701px) and (max-aspect-ratio: 3/5) {
+  :root { --u: calc(100vw / 412); --gut: calc(16 * var(--u)); }
+  .tr { display: none; }
+  .meta { font-size: calc(13 * var(--u)); line-height: calc(20 * var(--u)); }
+  .mail, .ctl { padding: calc(8 * var(--u)); }
+  .ctl + .mail { margin-left: calc(12 * var(--u)); }
+  .br { bottom: calc(var(--gut) - 8 * var(--u)); left: calc(var(--gut) - 8 * var(--u)); right: auto; gap: calc(4 * var(--u)); }
+  main { bottom: calc(var(--gut) + 40 * var(--u)); }
+  .lockup { width: calc(216 * var(--u)); }
+  h1 { margin-top: calc(24 * var(--u)); font-size: calc((100vw - 40 * var(--u)) / 6.9); }
+  h1 .line { white-space: nowrap; }
+  .still #stage { background-position: 50% 30%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .meta, .lockup { animation: fade .4s linear forwards; }
   h1 .line > span { transform: none; animation: none; }
